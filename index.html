@@ -1,0 +1,817 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SELORA | Fine Dining Restaurant, Mayfair London</title>
+<meta name="description" content="SELORA fine dining in Mayfair, London. Reserve a table, order online, private dining and chef's table.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://images.unsplash.com"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1280&q=68">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#A8C686;--l:#C6E2A8;--d:#1C2E22;--b:#F6F3EC;--i:#223528;--line:#DDD6C7;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,sans-serif;background:var(--b);color:var(--i);line-height:1.65;overflow-x:hidden;font-size:16px}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%;background:#EAF1DF}
+#app{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--g),#7FA95C,var(--l));width:0;z-index:300}
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;width:min(1220px,calc(100vw - 16px));display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;color:#fff;background:rgba(28,46,34,.9);backdrop-filter:blur(16px);border:1px solid rgba(198,226,168,.35);border-radius:999px;box-shadow:0 18px 45px rgba(0,0,0,.28);transition:.35s;animation:navDrop .8s both}
+@keyframes navDrop{from{opacity:0;transform:translate(-50%,-26px)}to{opacity:1;transform:translate(-50%,0)}}
+header.shrink{padding:7px 16px;background:rgba(28,46,34,.97)}
+.logo{display:flex;gap:10px;align-items:center;cursor:pointer;flex-shrink:0}
+.logo b{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.26em;font-weight:500;line-height:1}
+.logo small{display:block;font-size:7px;letter-spacing:.28em;color:var(--l);margin-top:3px}
+.logo svg{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px) rotate(3deg)}}
+nav{display:flex;gap:4px;font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+nav a{cursor:pointer;padding:11px 13px;border-radius:999px;transition:.3s;white-space:nowrap}
+nav a:hover,nav a.active{background:var(--l);color:var(--d);font-weight:700}
+.navCall{background:var(--l);color:var(--d);font-weight:700;padding:12px 20px;border-radius:999px;font-size:13px;cursor:pointer;border:0}
+.burger{display:none;background:var(--l);border:0;color:var(--d);width:46px;height:46px;border-radius:50%;font-size:21px;cursor:pointer}
+.hero{min-height:100svh;color:#fff;display:flex;align-items:flex-end;padding:150px 6vw 8vh;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(18,34,24,.92),rgba(18,34,24,.3) 62%,transparent),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1280&q=68') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,rgba(198,226,168,.28),transparent 42%);animation:glow 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes glow{from{opacity:.45;transform:translateX(-18px)}to{opacity:1;transform:translateX(18px)}}
+.hero>div{position:relative;z-index:1}
+.hero h1,.hero p,.hero .btn{animation:rise .9s both}.hero p{animation-delay:.12s}.hero .btn{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:#7FA95C;font-weight:600}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.95;margin:.25em 0}
+h1{font-size:clamp(44px,7.5vw,104px)}h2{font-size:clamp(32px,4.6vw,60px)}em{color:var(--g)}
+.btn{display:inline-block;position:relative;overflow:hidden;background:var(--l);color:var(--d);border:1px solid var(--l);padding:16px 30px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:700;cursor:pointer;margin:6px 8px 6px 0;transition:.3s;min-height:52px}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(28,46,34,.25)}.btn:hover:after{left:130%}
+.btn.dark{background:var(--d);color:#fff;border-color:var(--d)}.btn.ghost{background:transparent;color:#fff}
+.backBtn{display:inline-flex;background:#fff;border:1px solid var(--line);color:var(--d);padding:12px 22px;border-radius:999px;cursor:pointer;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:26px;transition:.3s;min-height:48px}
+.backBtn:hover{background:var(--d);color:var(--l);transform:translateX(-4px)}
+.help{color:#5b6b5f;font-size:14px}
+.marquee{overflow:hidden;background:var(--l);color:var(--d);padding:14px 0;font-family:"Cormorant Garamond",serif;font-size:25px;letter-spacing:.18em;white-space:nowrap}
+.marquee span{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 6vw;max-width:1280px;margin:auto;content-visibility:auto;contain-intrinsic-size:auto 600px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.split img{width:100%;height:560px;object-fit:cover;border-radius:var(--r);transition:.7s}
+.split img:hover{transform:scale(1.02);box-shadow:0 30px 60px rgba(28,46,34,.25)}
+.cards,.menuGrid,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
+.card{border:1px solid var(--line);padding:28px;background:#fff;border-radius:var(--r);transition:.4s}
+.card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 26px 55px rgba(28,46,34,.16)}
+.card h3{font-family:"Cormorant Garamond",serif;font-size:31px;margin:.2em 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:16px;text-align:center}
+.stat{background:var(--d);color:#fff;border-radius:var(--r);padding:30px 12px;transition:.4s}
+.stat:hover{transform:translateY(-6px) scale(1.02)}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:48px;color:var(--l);display:block;line-height:1}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.tab{background:#fff;border:1px solid var(--line);padding:12px 22px;border-radius:999px;cursor:pointer;text-transform:uppercase;font-size:12px;letter-spacing:.08em;font-weight:700;min-height:46px;transition:.3s}
+.tab:hover{transform:translateY(-2px);background:#EAF1DF}.tab.active{background:var(--d);color:var(--l);animation:pop .4s both}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.dish{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.45s;animation:rise .6s both;position:relative}
+.dish:hover{transform:translateY(-9px);box-shadow:0 28px 58px rgba(28,46,34,.2)}
+.dish .imgWrap{overflow:hidden;height:230px}.dish img{width:100%;height:100%;object-fit:cover;transition:.7s}
+.dish:hover img{transform:scale(1.1) rotate(.6deg)}.dishBody{padding:20px}
+.dishBody h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0;line-height:1.1}
+.dishBody p{margin:6px 0;color:#5b6b5f;font-size:14px}
+.dishFoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:12px;flex-wrap:wrap}
+.price{color:#6E9455;font-size:23px;font-family:"Cormorant Garamond",serif;font-weight:700}
+.tag{background:#EAF1DF;color:#4d6b3a;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.addBtn{background:var(--d);color:var(--l);border:0;padding:13px 24px;border-radius:999px;cursor:pointer;font-weight:700;min-height:48px;transition:.3s}
+.addBtn:hover{background:#7FA95C;color:#fff;transform:translateY(-2px)}
+.favBtn{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:20px;cursor:pointer;z-index:2;color:#b9c4ba;transition:.3s}
+.favBtn.on{color:#d6455a;transform:scale(1.12)}
+.item{display:flex;justify-content:space-between;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.item h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0}
+.gallery button{border:0;padding:0;background:none;cursor:pointer;border-radius:var(--r);overflow:hidden;height:300px;transition:.45s}
+.gallery button:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(28,46,34,.24)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.7s}.gallery button:hover img{transform:scale(1.09)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+input,select,textarea{width:100%;margin-top:8px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#14231A;-webkit-text-fill-color:#14231A;caret-color:#1C2E22;font:inherit;font-size:16px;min-height:54px;transition:.3s}
+input::placeholder,textarea::placeholder{color:#7A8A7D;opacity:1}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(168,198,134,.6);border-color:#7FA95C;transform:translateY(-1px)}
+.full{grid-column:1/-1}
+.authBg{border-radius:34px;padding:54px 22px;background:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1280&q=65') center/cover;position:relative;overflow:hidden}
+.authBg:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,34,24,.28),rgba(18,34,24,.45))}
+.authBg>*{position:relative;z-index:1}
+.authWrap{max-width:520px;margin:auto;background:rgba(255,255,255,.96);color:#223528;border:1px solid var(--line);border-radius:30px;padding:42px;box-shadow:0 30px 70px rgba(28,46,34,.28);animation:cardIn .8s both}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;background:#EAF1DF;border-radius:999px;padding:5px;margin:22px 0}
+.authTabs button{border:0;background:transparent;padding:14px;border-radius:999px;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:13px;min-height:50px;transition:.35s}
+.authTabs button.active{background:var(--d);color:var(--l)}
+.accountHero{border-radius:32px;padding:46px 36px;color:#fff;margin-bottom:28px;position:relative;overflow:hidden;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1280&q=65') center/cover;animation:heroIn .8s both}
+.accountHero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,34,24,.9),rgba(18,34,24,.35))}
+.accountHero>*{position:relative;z-index:1}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--l);color:var(--d);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:36px;animation:float 5s infinite}
+.track{display:flex;justify-content:space-between;margin:22px 0;position:relative}
+.track:before{content:"";position:absolute;top:14px;left:6%;right:6%;height:3px;background:#E7E1D3}
+.track div{text-align:center;flex:1;position:relative;font-size:11px;color:#8a978c}
+.track i{display:block;width:30px;height:30px;margin:0 auto 7px;border-radius:50%;background:#E7E1D3;position:relative;z-index:1}
+.track div.done{color:var(--d);font-weight:700}.track div.done i{background:#7FA95C}
+.summary{background:#EAF1DF;border-radius:var(--r);padding:24px;margin:22px 0}
+.summary div{display:flex;justify-content:space-between;padding:7px 0}
+footer{background:var(--d);color:var(--b);padding:70px 6vw;border-radius:36px 36px 0 0}
+.big{font-family:"Cormorant Garamond",serif;font-size:clamp(54px,11vw,140px);line-height:.9}
+.lightbox{position:fixed;inset:0;background:rgba(12,22,15,.96);display:none;place-items:center;z-index:480}
+.lightbox.open{display:grid}.lightbox img{max-width:92vw;max-height:86vh;border-radius:18px;animation:zoom .45s both}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,90px);opacity:0;background:var(--d);color:#fff;padding:15px 28px;border-radius:999px;z-index:500;transition:.45s;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+#waBtn{position:fixed;right:20px;bottom:92px;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:460;animation:pulse 2s infinite;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+#topBtn{position:fixed;right:26px;bottom:20px;width:50px;height:50px;border-radius:50%;border:0;background:var(--d);color:var(--l);font-size:21px;cursor:pointer;z-index:460;opacity:0;pointer-events:none;transition:.35s}
+#topBtn.show{opacity:1;pointer-events:auto}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font-family:"Cormorant Garamond",serif;font-size:26px}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}.reveal.in{opacity:1;transform:none}
+.quote{font-family:"Cormorant Garamond",serif;font-size:clamp(29px,4vw,50px);line-height:1.15}
+.stars{color:#7FA95C;letter-spacing:3px}
+.slot{border:1px solid var(--line);background:#fff;padding:13px 22px;border-radius:999px;cursor:pointer;margin:5px;font-weight:700;min-height:48px;transition:.3s}
+.slot:hover,.slot.sel{background:var(--d);color:var(--l);transform:translateY(-2px)}
+.gbar{height:8px;background:#E7E1D3;border-radius:99px;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,#7FA95C,var(--g));animation:bar 1.1s both;transform-origin:left}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#offer{position:fixed;inset:0;background:rgba(18,34,24,.72);display:none;place-items:center;z-index:450}
+#offer>div{background:var(--b);padding:40px;max-width:430px;width:92%;text-align:center;border-radius:28px;animation:zoom .5s both}
+#admin{position:fixed;inset:0;z-index:350;overflow:auto;display:none;padding:110px 5vw 40px;isolation:isolate;background-size:cover;background-position:center}
+#admin:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(246,243,236,.94),rgba(246,243,236,.88) 45%,rgba(234,241,223,.93));z-index:-1}
+.dashHero{border-radius:30px;padding:42px 34px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden;background-size:cover;background-position:center;animation:heroIn .8s both}
+.dashHero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,34,24,.88),rgba(18,34,24,.35))}
+.dashHero>*{position:relative;z-index:1}.dashHero h2{color:#fff}.dashHero .eyebrow{color:var(--l)}
+@keyframes heroIn{from{opacity:0;transform:translateY(34px) scale(.98)}to{opacity:1;transform:none}}
+#admin .card,#admin table{animation:cardIn .7s both}
+#admin .cards .card:nth-child(2){animation-delay:.1s}#admin .cards .card:nth-child(3){animation-delay:.2s}
+#admin .cards .card:nth-child(4){animation-delay:.3s}#admin .cards .card:nth-child(5){animation-delay:.4s}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#admin .card{background:rgba(255,255,255,.93)}
+.badge{padding:4px 12px;border-radius:999px;background:#EAF1DF;font-size:12px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;display:block;overflow-x:auto;white-space:nowrap}
+td,th{padding:13px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+.tableBtn{cursor:pointer;text-align:center;font:inherit;color:inherit;width:100%}
+#printReport{display:none}
+@media print{
+body>*{display:none!important}
+#printReport{display:block!important;color:#14231A;font-family:Inter,sans-serif;padding:10px}
+#printReport table{display:table;width:100%;border-collapse:collapse;white-space:normal}
+#printReport td,#printReport th{border:1px solid #DDD6C7;padding:9px;font-size:12px;text-align:left}
+#printReport th{background:#1C2E22;color:#C6E2A8}
+#printReport h2{font-size:26px;margin:26px 0 10px}
+.prHead{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #A8C686;padding-bottom:16px}
+.prLogo{display:flex;gap:14px;align-items:center}
+.prLogo b{font-family:"Cormorant Garamond",serif;font-size:38px;letter-spacing:.24em}
+.prLogo small{display:block;letter-spacing:.26em;font-size:8px;color:#5b6b5f}
+.prCards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.prCard{border:1px solid #DDD6C7;border-radius:14px;padding:16px;background:#F6F3EC}
+.prCard b{font-size:24px;display:block}
+.prFoot{margin-top:34px;border-top:1px solid #DDD6C7;padding-top:14px;font-size:12px;color:#5b6b5f;display:flex;justify-content:space-between}
+@page{margin:14mm}}
+@media(max-width:980px){
+nav{position:fixed;top:86px;left:3vw;right:3vw;background:rgba(28,46,34,.97);flex-direction:column;padding:16px;border-radius:28px;transform:translateY(-150%);opacity:0;transition:.45s}
+nav.open{transform:none;opacity:1}nav a{padding:15px 18px;font-size:15px}
+.burger{display:block}.navCall{display:none}.split,form{grid-template-columns:1fr}
+section{padding:64px 6vw}.split img{height:400px}.authWrap{padding:30px 22px}}
+@media(min-width:641px) and (max-width:980px){.cards,.menuGrid,.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+section{padding:56px 5vw}.hero{padding:140px 6vw 10vh;background-image:linear-gradient(90deg,rgba(18,34,24,.92),rgba(18,34,24,.45)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=62')}
+.btn{width:100%;text-align:center;margin:6px 0}.hero .btn{width:auto}
+.stats{grid-template-columns:1fr 1fr}.logo b{font-size:21px}.logo small{display:none}
+.gallery button{height:250px}.track div{font-size:9px}.authBg{padding:34px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div id="progress"></div>
+<header id="hd"><a class="logo" onclick="go('home')">
+<svg width="44" height="44" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="29" stroke="#A8C686"/><path d="M32 9C22 22 18 30 18 39a14 14 0 0 0 28 0c0-9-4-17-14-30Z" stroke="#C6E2A8" stroke-width="1.8"/><path d="M32 22v29M32 35c5-2 8-6 9-11M32 43c-5-2-8-6-9-11" stroke="#A8C686"/></svg>
+<span><b>SELORA</b><small>MAYFAIR - LONDON - FINE DINING</small></span></a>
+<nav id="nav"></nav><button class="navCall" id="authBtn" onclick="go(user()?'account':'auth')">Sign In</button>
+<button class="burger" onclick="nav.classList.toggle('open')" aria-label="Open menu">&#9776;</button></header>
+<main id="app"></main>
+<footer><div class="big">SELORA</div>
+<p>12 Berkeley Square, Mayfair, London W1J 6HE<br>Tuesday to Sunday, 12:00 PM - 11:00 PM<br>
+<a href="tel:+442079460958">+44 20 7946 0958</a> |
+<a href="https://wa.me/442079460958" target="_blank" rel="noopener noreferrer">WhatsApp</a> |
+reservations@selora-london.com</p>
+<form onsubmit="done(event,'Subscribed. Welcome to Selora London.')" style="max-width:560px">
+<input required type="email" maxlength="120" placeholder="Your email for seasonal menus"><button class="btn">Subscribe</button></form>
+<p>Instagram | TikTok | X | LinkedIn</p></footer>
+<div class="lightbox" onclick="this.classList.remove('open')"><img alt="Gallery preview"></div>
+<div class="toast" id="toast"></div>
+<a id="waBtn" href="https://wa.me/442079460958?text=Hello%20Selora%20London%2C%20I%20would%20like%20to%20reserve%20a%20table" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg></a>
+<button id="topBtn" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+<div id="offer"><div><p class="eyebrow">Selora Circle</p><h2>10% off your first order</h2>
+<p>Create a free account and use code <b>SELORA10</b> at checkout.</p>
+<button class="btn dark full" onclick="offer.style.display='none';go('auth')">Create Free Account</button>
+<button class="tab" onclick="offer.style.display='none'">No thanks</button></div></div>
+<div id="admin"></div><div id="printReport"></div>
+<script>
+const PHONE='+44 20 7946 0958',TEL='+442079460958',WA='https://wa.me/442079460958';
+const ADDRESS='12 Berkeley Square, Mayfair, London W1J 6HE';
+const U=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=62`;
+const SRC=id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=400&q=58 400w, https://images.unsplash.com/${id}?auto=format&fit=crop&w=720&q=62 720w, https://images.unsplash.com/${id}?auto=format&fit=crop&w=1080&q=68 1080w`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aStore=(k,v)=>v===undefined?JSON.parse(localStorage[k]||'[]'):localStorage[k]=JSON.stringify(v);
+const money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:0,maximumFractionDigits:0});
+const dishes=[
+{n:'Charred Leek and Burrata',d:'Smoked tomato, basil oil, sourdough crisp',p:24,c:'Starters',t:'Vegetarian',img:'photo-1546069901-ba9599a7e63c'},
+{n:'Cured Sea Bass',d:'Lime, cucumber, dill, caviar pearls',p:32,c:'Starters',t:'Gluten-free',img:'photo-1467003909585-2f8a72700288'},
+{n:'Roasted Pepper Veloute',d:'Charred peppers, herb cream, chive oil',p:19,c:'Starters',t:'Vegetarian',img:'photo-1547592166-23ac45744acd'},
+{n:'Beetroot and Goat Cheese',d:'Honey, walnuts, sherry dressing',p:23,c:'Starters',t:'Vegetarian',img:'photo-1512621776951-a57141f2eefd'},
+{n:'Smoked Short Rib',d:'Pepper glaze, parsnip silk, gremolata',p:58,c:'Mains',t:'Signature',img:'photo-1544025162-d76694265947'},
+{n:'Herb Chicken Supreme',d:'Charred cabbage, truffle jus',p:44,c:'Mains',t:'Gluten-free',img:'photo-1598103442097-8b74394b95c6'},
+{n:'Garden Harvest Bowl',d:'Seasonal vegetables, quinoa, herb oil',p:34,c:'Mains',t:'Vegan',img:'photo-1476224203421-9ac39bcb3327'},
+{n:'Fire-Grilled Salmon',d:'Citrus butter, fennel, sea herbs',p:52,c:'Mains',t:'Signature',img:'photo-1467003909585-2f8a72700288'},
+{n:'Lamb Rack and Ratatouille',d:'Rosemary jus, smoked aubergine',p:62,c:'Mains',t:'Signature',img:'photo-1603360946369-dc9bb6258143'},
+{n:'Burnt Honey Panna Cotta',d:'Cacao nib, sea salt, bee pollen',p:16,c:'Desserts',t:'Vegetarian',img:'photo-1551024506-0bccd828d307'},
+{n:'Dark Chocolate Fondant',d:'Salted caramel, vanilla bean gelato',p:18,c:'Desserts',t:'Vegetarian',img:'photo-1558961363-fa8fdf82db35'},
+{n:'Hibiscus Garden Spritz',d:'Hibiscus, ginger, soda, 0% alcohol',p:14,c:'Drinks',t:'Vegan',img:'photo-1551024709-8f23befc6f87'},
+{n:'Mayfair Citrus Cooler',d:'Grapefruit, lime, mint, tonic',p:15,c:'Drinks',t:'House',img:'photo-1551538827-9c037cb4f32a'},
+{n:'Cold-Pressed Orange and Ginger',d:'Fresh orange, ginger, turmeric',p:12,c:'Drinks',t:'Vegan',img:'photo-1600271886742-f049cd451bba'}];
+let menuItems=JSON.parse(localStorage.seloraMenuIntl||'null')||dishes;
+const greviews=[['Charlotte Evans','2 days ago',5,'Absolutely exquisite. The tasting menu and service were flawless.'],
+['James Whitmore','1 week ago',5,'The smoked short rib is a masterpiece. Book ahead, it fills up quickly.']];
+let cart=JSON.parse(localStorage.seloraCartIntl||'[]'),cat='All',query='',historyStack=[],current='home',authMode='signup',afterAuth='order',deliveryType='Delivery';
+const pages=[['home','Home'],['menu','Menu'],['about','About'],['gallery','Gallery'],['reservations','Reservations'],['order','Order Online'],['contact','Contact']];
+function users(){return aStore('seloraUsersIntl')}
+function makeRef(name){return name.split(' ')[0].toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)+'-'+Math.floor(1000+Math.random()*9000)}
+function user(){let e=localStorage.seloraSessionIntl,exp=+localStorage.seloraSessionExpIntl||0;
+if(!e||Date.now()>exp){localStorage.removeItem('seloraSessionIntl');localStorage.removeItem('seloraSessionExpIntl');return null}
+let u=users().find(x=>x.email==e)||null;
+if(u&&!u.ref){u.ref=makeRef(u.name);saveUser(u)}
+return u}
+function saveUser(u){let all=users(),i=all.findIndex(x=>x.email==u.email);i>=0?all[i]=u:all.push(u);aStore('seloraUsersIntl',all);updateAuthBtn()}
+async function hashPw(p){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p+'selora-london'));
+return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let captchaA=0,captchaB=0;
+function newCaptcha(){captchaA=2+Math.floor(Math.random()*7);captchaB=2+Math.floor(Math.random()*7);
+let el=document.getElementById('captchaQ');if(el)el.textContent='Human check: what is '+captchaA+' + '+captchaB+'?'}
+function strongPw(p){return p.length>=8&&/[A-Za-z]/.test(p)&&/[0-9]/.test(p)}
+function getPromos(){return JSON.parse(localStorage.seloraPromosIntl||'null')||[['SELORA10',10]]}
+async function signup(e){e.preventDefault();
+let today=new Date().toDateString(),reg=JSON.parse(localStorage.seloraRegIntl||'{}');
+if(reg.day!==today)reg={day:today,count:0};
+if(reg.count>=3)return toast('Too many accounts created today on this device. Please try tomorrow.');
+let name=suName.value.trim().slice(0,80),email=suEmail.value.trim().toLowerCase().slice(0,120),
+digits=suPhone.value.replace(/\D/g,'').slice(-10),pw=suPw.value;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('Please enter a valid email address');
+if(digits.length<7)return toast('Please enter a valid phone number with country code');
+if(!strongPw(pw))return toast('Password needs 8+ characters with letters and a number');
+if(pw!==suPw2.value)return toast('Passwords do not match');
+if(+suCaptcha.value!==captchaA+captchaB){newCaptcha();suCaptcha.value='';return toast('Human check answer is incorrect. Please try again.')}
+if(!suTerms.checked)return toast('Please accept the terms to continue');
+if(users().find(u=>u.email==email))return toast('An account already exists with this email. Please sign in.');
+if(users().find(u=>u.phone.replace(/\D/g,'').slice(-10)==digits))return toast('An account already exists with this phone number.');
+let refCode=(document.getElementById('suRef')?.value||'').trim().toUpperCase();
+let inviter=refCode?users().find(u=>u.ref==refCode):null;
+let u={name,email,phone:suPhone.value.trim(),pw:await hashPw(pw),points:inviter?200:100,
+favs:[],orders:[],address:'',joined:new Date().toLocaleDateString('en-GB'),ref:makeRef(name),referredBy:inviter?inviter.email:''};
+saveUser(u);if(inviter){inviter.points+=200;saveUser(inviter)}
+reg.count++;localStorage.seloraRegIntl=JSON.stringify(reg);
+localStorage.seloraSessionIntl=email;localStorage.seloraSessionExpIntl=Date.now()+7*24*60*60*1000;
+updateAuthBtn();toast('Welcome '+name.split(' ')[0]+'. You received '+u.points+' bonus points.');
+go(afterAuth||'account')}
+async function signin(e){e.preventDefault();
+let lock=+localStorage.seloraLockIntl||0;
+if(Date.now()<lock)return toast('Too many incorrect attempts. Please wait '+Math.ceil((lock-Date.now())/60000)+' minutes.');
+let email=siEmail.value.trim().toLowerCase(),u=users().find(x=>x.email==email);
+let fail=()=>{let n=(+localStorage.seloraFailsIntl||0)+1;localStorage.seloraFailsIntl=n;
+if(n>=5){localStorage.seloraLockIntl=Date.now()+15*60*1000;localStorage.seloraFailsIntl=0;
+toast('Locked for 15 minutes after 5 incorrect attempts.')}else toast('Incorrect email or password. '+(5-n)+' attempts remaining.')};
+if(!u)return fail();
+if(u.pw!==await hashPw(siPw.value))return fail();
+localStorage.seloraFailsIntl=0;localStorage.seloraSessionIntl=email;
+localStorage.seloraSessionExpIntl=Date.now()+7*24*60*60*1000;updateAuthBtn();
+toast('Welcome back '+u.name.split(' ')[0]);go(afterAuth||'account')}
+function signout(){localStorage.removeItem('seloraSessionIntl');localStorage.removeItem('seloraSessionExpIntl');
+updateAuthBtn();toast('Signed out');go('home')}
+let idleTimer;
+function resetIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>{
+if(user()&&['account','order'].includes(current)){signout();toast('Signed out after 30 minutes of inactivity for your security.')}},30*60*1000)}
+['click','keydown','touchstart'].forEach(ev=>addEventListener(ev,resetIdle,{passive:true}));
+function requireAuth(next){if(user())return true;afterAuth=next||'order';
+toast('Please sign in or create a free account to continue');go('auth');return false}
+function updateAuthBtn(){let u=user(),b=document.getElementById('authBtn');
+if(b)b.textContent=u?'Hi, '+u.name.split(' ')[0]:'Sign In';renderNav()}
+function renderNav(){let u=user();
+nav.innerHTML=pages.map(p=>`<a data-p="${p[0]}" onclick="go('${p[0]}')">${p[1]}${p[0]=='order'?' (<span id=count>0</span>)':''}</a>`).join('')
++`<a data-p="${u?'account':'auth'}" onclick="go('${u?'account':'auth'}')">${u?'My Account':'Sign In'}</a>`;save()}
+function toggleFav(n){if(!requireAuth('menu'))return;let u=user();
+u.favs=u.favs.includes(n)?u.favs.filter(x=>x!=n):[...u.favs,n];saveUser(u);
+toast(u.favs.includes(n)?'Saved to favourites':'Removed from favourites');
+if(current=='menu')renderMenu();if(current=='account')go('account',true)}
+function togglePw(id,btn){let i=document.getElementById(id);i.type=i.type=='password'?'text':'password';btn.textContent=i.type=='password'?'Show password':'Hide password'}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+function save(){localStorage.seloraCartIntl=JSON.stringify(cart);let c=document.getElementById('count');if(c)c.textContent=cart.reduce((a,i)=>a+i.q,0)}
+function add(n){if(!requireAuth('order'))return;let i=cart.find(x=>x.n==n);i?i.q++:cart.push({n,q:1});save();toast(n+' added to your order.')}
+function qty(n,d){let i=cart.find(x=>x.n==n);if(i){i.q+=d;if(i.q<1)cart=cart.filter(x=>x.n!=n)}save();renderOrder()}
+function done(e,m){e.preventDefault();e.target.innerHTML='<h2>Thank you.</h2><p>'+esc(m)+'</p>';toast(m)}
+function openImg(b){let l=document.querySelector('.lightbox');l.querySelector('img').src=b.querySelector('img').src;l.classList.add('open')}
+function back(){go(historyStack.pop()||'home',true)}
+const backBtn=`<button class="backBtn" onclick="back()">&#8592; Go Back</button>`;
+function dishCard(x,i){let u=user(),fav=u&&u.favs.includes(x.n);
+return `<article class="dish" style="animation-delay:${(i||0)*60}ms">
+<button class="favBtn ${fav?'on':''}" onclick="toggleFav('${esc(x.n)}')" aria-label="Save to favourites">&#10084;</button>
+<div class="imgWrap"><img loading="lazy" decoding="async" src="${U(x.img)}" srcset="${SRC(x.img)}" sizes="(max-width:640px) 100vw,(max-width:980px) 50vw,33vw" alt="${esc(x.n)}"></div>
+<div class="dishBody"><span class="tag">${esc(x.t)}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+<div class="dishFoot"><span class="price">${money(x.p)}</span>
+<button class="addBtn" onclick="add('${esc(x.n)}')">Add to Order</button></div></div></article>`}
+function checkSlots(){let d=document.getElementById('slotDate').value,g=document.getElementById('slotGuests').value;
+if(!d)return toast('Please choose a date first');let seed=[...d].reduce((a,c)=>a+c.charCodeAt(0),0);
+let times=['12:30 PM','1:30 PM','6:00 PM','7:00 PM','7:30 PM','8:30 PM','9:00 PM'].filter((t,i)=>(seed+i)%3!==0);
+document.getElementById('slots').innerHTML='<p>Available tables for '+esc(g)+' guests. Select a time:</p>'+times.map(t=>`<button class="slot" onclick="this.classList.add('sel');toast('${t} selected');setTimeout(()=>go('reservations'),700)">${t}</button>`).join('')}
+function trackHtml(step){let steps=['Placed','Confirmed','Preparing','On the way','Delivered'];
+return `<div class="track">${steps.map((s,i)=>`<div class="${i<=step?'done':''}"><i></i>${s}</div>`).join('')}</div>`}
+const views={
+home:()=>`<div class="hero"><div><p class="eyebrow" style="color:var(--l)">Selora, Mayfair London - <span id="openNow"></span></p>
+<h1>Cooked by <em>fire,</em><br>remembered by heart.</h1>
+<p>Seasonal fine dining in the heart of Mayfair. Reserve a table, join the chef's table, or order Selora at home.</p>
+<button class="btn" onclick="go('reservations')">Reserve a Table</button>
+<button class="btn ghost" onclick="go('order')">Order Online</button>
+<button class="btn ghost" onclick="window.open(WA+'?text=Hello%20Selora%20London%2C%20I%20would%20like%20to%20reserve%20a%20table')">WhatsApp Us</button></div></div>
+${localStorage.seloraAnnouncementIntl?`<div style="background:var(--d);color:var(--l);text-align:center;padding:14px 6vw;font-weight:700">${esc(localStorage.seloraAnnouncementIntl)}</div>`:''}
+<div class="marquee"><span>SEASONAL * FIRE * GARDEN * MAYFAIR * SELORA * SEASONAL * FIRE * GARDEN * MAYFAIR * SELORA * SEASONAL * FIRE * GARDEN * MAYFAIR * SELORA * </span></div>
+<section><div class="stats">
+<div class="stat"><b><span data-count="100">0</span>%</b>Fresh ingredients</div>
+<div class="stat"><b data-count="12480">0</b>Guests welcomed</div>
+<div class="stat"><b data-count="48">0</b>Seats each evening</div>
+<div class="stat"><b data-count="14">0</b>Seasonal dishes</div></div></section>
+<section class="split"><div><p class="eyebrow">Our Story</p><h2>Not theatre. <em>Memory.</em></h2>
+<p>Open-fire cooking, British seasonal produce and a calm dining room of timber, stone and garden light in Mayfair.</p>
+<button class="btn dark" onclick="go('about')">Discover Selora</button></div>
+<img loading="lazy" decoding="async" src="${U('photo-1414235077428-338989a2e8c0')}" srcset="${SRC('photo-1414235077428-338989a2e8c0')}" sizes="(max-width:980px) 100vw,50vw" alt="Selora dining room"></section>
+<section><p class="eyebrow">Signature Dishes</p><h2>From the hearth</h2>
+<div class="menuGrid">${menuItems.filter(x=>x.t=='Signature').slice(0,3).map(dishCard).join('')}</div>
+<p style="text-align:center;margin-top:28px"><button class="btn dark" onclick="go('menu')">View Full Menu</button></p></section>
+<section style="background:var(--d);color:#F6F3EC;border-radius:36px"><p class="eyebrow" style="color:var(--l)">Availability</p>
+<h2>Is your table <em>available tonight?</em></h2><p>Select a date and party size to check availability.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;max-width:760px"><input type="date" id="slotDate" style="flex:2">
+<select id="slotGuests" style="flex:1"><option>2</option><option>3</option><option>4</option><option>6</option><option>8+</option></select>
+<button class="btn" onclick="checkSlots()">Check Availability</button></div><div id="slots" style="margin-top:18px"></div></section>
+<section><p class="eyebrow">Experiences</p><h2>Ways to <em>dine with us</em></h2><div class="cards">
+<div class="card"><p class="eyebrow">Most Popular</p><h3>Seven-Course Tasting Menu</h3><p>$145 per guest. Wine pairing +$85.</p><button class="btn dark" onclick="go('reservations')">Book Tasting Menu</button></div>
+<div class="card"><p class="eyebrow">Eight Seats Only</p><h3>Chef's Table</h3><p>Dine inside the kitchen with Executive Chef Eleanor Hart.</p><button class="btn dark" onclick="go('reservations')">Reserve a Seat</button></div>
+<div class="card"><p class="eyebrow">Private Events</p><h3>Private Dining</h3><p>Garden room for 24 guests, full restaurant for 60.</p><button class="btn dark" onclick="go('contact')">Plan an Event</button></div></div></section>
+<section><p class="eyebrow">Why Selora</p><h2>More than <em>a meal</em></h2><div class="cards">
+<div class="card"><h3>Open-Fire Kitchen</h3><p>Every dish touches smoke, ember or flame.</p></div>
+<div class="card"><h3>British Seasonal Produce</h3><p>Daily markets, named farms and day-boat fish.</p></div>
+<div class="card"><h3>Warm, Personal Service</h3><p>A small room, familiar faces, remembered preferences.</p></div>
+<div class="card"><h3>Refer and Earn</h3><p>Invite friends with your code. You both receive bonus points.</p><button class="btn dark" onclick="go('${user()?'account':'auth'}')">${user()?'Get My Code':'Join Free'}</button></div>
+<div class="card"><h3>Concierge Booking</h3><p>Message ${PHONE} for reservations and events.</p></div>
+<div class="card"><h3>Careers</h3><p>Now hiring: sous chef, sommelier and servers.</p><button class="btn dark" onclick="go('contact')">Apply Now</button></div></div></section>
+<section class="split"><img loading="lazy" decoding="async" src="${U('photo-1519225421980-715cb0215aed')}" srcset="${SRC('photo-1519225421980-715cb0215aed')}" sizes="(max-width:980px) 100vw,50vw" alt="Private events">
+<div><p class="eyebrow">Events and Catering</p><h2>Selora, wherever <em>you gather.</em></h2>
+<p>Weddings, corporate dinners and private celebrations for 20 to 300 guests across London.</p>
+<form onsubmit="done(event,'Event enquiry received. Our team will reply within 24 hours.')">
+<label>Event date<input required type="date"></label><label>Number of guests<input required type="number" min="20" max="1000"></label>
+<label class="full">Phone number with country code<input required type="tel" maxlength="24" placeholder="+44 ..."></label>
+<button class="btn dark full">Request a Quote</button></form></div></section>
+<section style="background:#EAF1DF;border-radius:36px"><p class="eyebrow">Selora Circle Rewards</p><h2>Dine. Earn. <em>Return.</em></h2>
+<div class="cards"><div class="card"><h3>100 points</h3><p>When you create an account</p></div>
+<div class="card"><h3>Refer a friend</h3><p>You both receive 200 bonus points</p></div>
+<div class="card"><h3>SELORA10</h3><p>10% off your first online order</p></div></div>
+<p style="margin-top:24px"><button class="btn dark" onclick="go('${user()?'account':'auth'}')">${user()?'View My Points':'Create Free Account'}</button></p></section>
+<section><p class="eyebrow">Gift Cards</p><h2>Give them <em>an evening out.</em></h2><div class="cards">
+${[75,150,300].map(v=>`<div class="card"><h3>$${v}</h3><p>Delivered by email, valid for 12 months.</p>
+<button class="btn dark" onclick="toast('Gift card selected. Connect payment to sell live.')">Buy Gift Card</button></div>`).join('')}</div></section>
+<section class="split"><img loading="lazy" decoding="async" src="${U('photo-1577219491135-ce391730fb2c')}" srcset="${SRC('photo-1577219491135-ce391730fb2c')}" sizes="(max-width:980px) 100vw,50vw" alt="Executive Chef">
+<div><p class="eyebrow">Executive Chef Eleanor Hart</p><h2>Fire is our first language.</h2>
+<p class="quote" id="quote"></p><button class="btn dark" onclick="nextQuote()">Next Review</button></div></section>
+<section style="background:#fff;border-radius:36px"><p class="eyebrow">Guest Reviews</p><div class="split">
+<div><h2>4.9 <span class="stars">★★★★★</span></h2><p>What our guests say about Selora London.</p>
+${[[5,92],[4,6],[3,1],[2,1],[1,0]].map(r=>`<p>${r[0]} star</p><div class="gbar"><i style="width:${r[1]}%"></i></div>`).join('')}
+<p><button class="btn dark" onclick="window.open('https://www.google.com/maps/search/restaurant+Berkeley+Square+Mayfair+London')">Review Us on Google</button></p></div>
+<div>${greviews.map(r=>`<div class="card" style="margin-bottom:14px"><b>${esc(r[0])}</b> <small>${esc(r[1])}</small>
+<p class="stars">${'★'.repeat(r[2])}</p><p>${esc(r[3])}</p></div>`).join('')}</div></div></section>
+<section><p class="eyebrow">Gallery</p><h2>The room, <em>in fragments</em></h2><div class="gallery">
+${['photo-1517248135467-4c7edcad34c4','photo-1544025162-d76694265947','photo-1551218808-94e220e084d2'].map(i=>`<button onclick="openImg(this)"><img loading="lazy" decoding="async" src="${U(i)}" srcset="${SRC(i)}" sizes="(max-width:640px) 100vw,33vw" alt="Selora London"></button>`).join('')}</div>
+<p style="text-align:center;margin-top:24px"><button class="btn dark" onclick="go('gallery')">View Gallery</button></p></section>
+<section><h2>Frequently Asked Questions</h2>${[['Do I need an account to order online?','Yes. Create a free account in under a minute to order, track delivery and earn points.'],
+['How does Refer and Earn work?','Share your code from My Account. When a friend joins with it, you both receive 200 points.'],
+['Where are you located?','12 Berkeley Square, Mayfair, London W1J 6HE. Nearest Tube: Green Park and Bond Street.'],
+['Do you deliver?','Yes, across central London. Delivery is $6, free on orders over $120.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</section>`,
+menu:()=>`<section style="padding-top:150px">${backBtn}<p class="eyebrow">Menu</p><h1>Dine with <em>the season.</em></h1>
+<p class="help">Filter by category, save favourites with the heart, and add dishes to your order. Prices in USD.</p>
+${user()?'':'<p><b>Please sign in to order online.</b><br><button class="btn dark" onclick="afterAuth=\'menu\';go(\'auth\')">Sign In / Create Account</button></p>'}
+<input placeholder="Search dishes, e.g. salmon" maxlength="60" oninput="query=this.value.toLowerCase();renderMenu()">
+<div class="tabs">${['All','Starters','Mains','Desserts','Drinks','Vegan','Signature'].map(c=>`<button class="tab" onclick="cat='${c}';renderMenu()">${c}</button>`).join('')}</div>
+<div class="menuGrid" id="list"></div>
+<p style="margin-top:28px">Allergy questions? Call <a href="tel:${TEL}"><b>${PHONE}</b></a></p>${backBtn}</section>`,
+auth:()=>`<section style="padding-top:150px">${backBtn}
+<div class="authBg"><div class="authWrap"><p class="eyebrow" style="text-align:center">Selora Circle</p>
+<h2 style="text-align:center">${authMode=='signup'?'Create your account':'Welcome back'}</h2>
+<p style="text-align:center" class="help">Order faster, track delivery, save favourites and earn rewards.</p>
+<div class="authTabs">
+<button class="${authMode=='signup'?'active':''}" onclick="authMode='signup';go('auth',true)">Sign Up</button>
+<button class="${authMode=='signin'?'active':''}" onclick="authMode='signin';go('auth',true)">Sign In</button></div>
+${authMode=='signup'?`<form id="authForm" onsubmit="signup(event)">
+<label class="full">Full name<input id="suName" required maxlength="80" placeholder="e.g. Charlotte Evans" autocomplete="name"></label>
+<label class="full">Email address<input id="suEmail" required maxlength="120" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label class="full">Phone / WhatsApp with country code<input id="suPhone" required maxlength="24" type="tel" placeholder="+44 7700 900123" autocomplete="tel"></label>
+<label class="full">Create a password<input id="suPw" required type="password" minlength="8" maxlength="72" placeholder="8+ characters, letters and a number"></label>
+<label class="full">Confirm password<input id="suPw2" required type="password" maxlength="72" placeholder="Repeat your password"></label>
+<label class="full">Referral code (optional)<input id="suRef" maxlength="12" placeholder="e.g. CHAR-4821"></label>
+<label class="full"><span id="captchaQ">Human check</span><input id="suCaptcha" required type="number" inputmode="numeric" placeholder="Your answer"></label>
+<label class="full" style="text-transform:none;letter-spacing:0;font-size:14px">
+<input id="suTerms" type="checkbox" style="width:auto;min-height:auto"> I agree to the terms and order updates</label>
+<button type="button" class="tab" onclick="togglePw('suPw',this)">Show password</button><span></span>
+<button class="btn dark full">Create Account - Get Bonus Points</button></form>
+<p style="text-align:center">Already have an account? <a href="#" onclick="authMode='signin';go('auth',true);return false"><b>Sign in</b></a></p>`
+:`<form id="authForm" onsubmit="signin(event)">
+<label class="full">Email address<input id="siEmail" required maxlength="120" type="email" placeholder="you@example.com"></label>
+<label class="full">Password<input id="siPw" required type="password" maxlength="72" placeholder="Your password"></label>
+<button type="button" class="tab" onclick="togglePw('siPw',this)">Show password</button>
+<button type="button" class="tab" onclick="toast('For password help, contact ${PHONE}')">Forgot password?</button>
+<button class="btn dark full">Sign In and Continue</button></form>
+<p style="text-align:center">New to Selora? <a href="#" onclick="authMode='signup';go('auth',true);return false"><b>Create a free account</b></a></p>`}
+<p style="text-align:center"><small>Protected sign-in with lockout, session expiry and human check. Demo data is stored in this browser.</small></p></div></div></section>`,
+account:()=>{let u=user();if(!u)return views.auth();
+let favDishes=menuItems.filter(d=>u.favs.includes(d.n));
+let referrals=users().filter(x=>x.referredBy==u.email).length;
+return `<section style="padding-top:150px">${backBtn}
+<div class="accountHero"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+<div class="avatar">${esc(u.name[0].toUpperCase())}</div>
+<div><p class="eyebrow" style="color:var(--l)">My Account</p>
+<h1 style="font-size:clamp(38px,6vw,64px)">Hello, <em>${esc(u.name.split(' ')[0])}</em></h1>
+<p>${esc(u.email)} | ${esc(u.phone)} | Member since ${esc(u.joined)}</p></div></div></div>
+<div class="stats" style="margin:34px 0">
+<div class="stat"><b>${u.points}</b>Loyalty points</div>
+<div class="stat"><b>${u.orders.length}</b>Total orders</div>
+<div class="stat"><b>${referrals}</b>Friends referred</div>
+<div class="stat"><b style="font-size:34px;padding-top:8px">${money(u.orders.reduce((s,o)=>s+o.total,0))}</b>Total spent</div></div>
+<div class="split" style="align-items:start">
+<div class="card"><h3>Saved delivery address</h3>
+<form onsubmit="saveAddress(event)"><label class="full">Address<input id="accAddress" maxlength="200" value="${esc(u.address||'')}" placeholder="Street, city, postcode"></label>
+<button class="btn dark full">Save Address</button></form>
+<p><button class="btn dark" onclick="go('order')">Order Online</button>
+<button class="tab" onclick="signout()">Sign Out</button></p></div>
+<div class="card"><h3>Your rewards</h3><p>You have <b>${u.points} points</b>.</p>
+<div class="gbar"><i style="width:${Math.min(u.points/500*100,100)}%"></i></div>
+<p>${u.points>=500?'You have earned a complimentary signature dish.':(500-u.points)+' more points to a complimentary signature dish.'}</p>
+<p>Promo code: <b>SELORA10</b> for 10% off.</p></div></div>
+<div class="card" style="margin-top:26px;background:#EAF1DF">
+<h3>Refer friends, earn points</h3>
+<p>Your referral code is <b style="font-size:24px">${esc(u.ref)}</b></p>
+<p>Your friend receives 200 points and you receive 200 points. Friends referred: <b>${referrals}</b></p>
+<button class="btn dark" onclick="window.open('https://wa.me/?text='+encodeURIComponent('Try Selora in Mayfair, London. Join with my code ${esc(u.ref)} for bonus points: '+location.origin+'/#auth'))">Share on WhatsApp</button>
+<button class="tab" onclick="if(navigator.clipboard)navigator.clipboard.writeText('${esc(u.ref)}');toast('Referral code copied')">Copy Code</button></div>
+${cart.length?`<div class="card" style="margin-top:20px;border:2px solid #d9a441">
+<h3>You left items in your cart</h3><p>${cart.map(i=>esc(i.n)+' x'+i.q).join(', ')}</p>
+<button class="btn dark" onclick="go('order')">Complete My Order</button></div>`:''}
+<h2 style="margin-top:50px">My orders</h2>
+${u.orders.length?u.orders.map(o=>`<div class="card" style="margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><b>Order ${esc(o.id)}</b><span class="badge">${esc(o.status)}</span></div>
+<p>${esc(o.at)} | ${esc(o.type)} | ${o.items.map(i=>esc(i.n)+' x'+i.q).join(', ')}</p>
+<p><b>${money(o.total)}</b> | Earned ${o.points} points</p>${trackHtml(o.step)}
+<button class="tab" onclick="reorder('${esc(o.id)}')">Order Again</button></div>`).join('')
+:'<div class="card"><h3>No orders yet</h3><button class="btn dark" onclick="go(\'menu\')">Browse Menu</button></div>'}
+<h2 style="margin-top:50px">Favourite dishes</h2>
+${favDishes.length?`<div class="menuGrid">${favDishes.map(dishCard).join('')}</div>`
+:'<div class="card"><h3>No favourites yet</h3><button class="btn dark" onclick="go(\'menu\')">View Menu</button></div>'}
+<p style="margin-top:30px">${backBtn}</p></section>`},
+about:()=>`<section style="padding-top:150px">${backBtn}<p class="eyebrow">About Selora</p><h1>A house built around <em>one fire.</em></h1></section>
+<section class="split"><img loading="lazy" decoding="async" src="${U('photo-1552566626-52f8b828add9')}" srcset="${SRC('photo-1552566626-52f8b828add9')}" sizes="(max-width:980px) 100vw,50vw" alt="Selora London">
+<div><h2>From a market stall to Mayfair.</h2><p>Seasonal British produce, open-fire technique and quiet luxury.</p>
+<p><b>2019</b> Market stall<br><b>2022</b> Supper club<br><b>2024</b> Selora opens<br><b>2026</b> Chef's table and garden room</p>
+<button class="btn dark" onclick="go('reservations')">Reserve a Table</button></div></section><section>${backBtn}</section>`,
+gallery:()=>`<section style="padding-top:150px">${backBtn}<h1>The room, <em>in fragments.</em></h1>
+<p class="help">Select any photograph to view it larger.</p><div class="gallery">
+${['photo-1517248135467-4c7edcad34c4','photo-1414235077428-338989a2e8c0','photo-1544025162-d76694265947','photo-1551218808-94e220e084d2','photo-1577219491135-ce391730fb2c','photo-1551024506-0bccd828d307','photo-1470337458703-46ad1756a187','photo-1519225421980-715cb0215aed','photo-1466978913421-501180b1ec31'].map(i=>`<button onclick="openImg(this)"><img loading="lazy" decoding="async" src="${U(i)}" srcset="${SRC(i)}" sizes="(max-width:640px) 100vw,33vw" alt="Selora gallery"></button>`).join('')}</div>
+<p style="margin-top:28px">${backBtn}</p></section>`,
+reservations:()=>`<section style="padding-top:150px">${backBtn}<p class="eyebrow">Reservations</p><h1>Your table <em>by the fire.</em></h1>
+<p class="help">Complete the form or call <a href="tel:${TEL}"><b>${PHONE}</b></a></p>
+<form onsubmit="done(event,'Reservation request received. Our team will confirm shortly.')">
+<label>Full name<input required maxlength="80" value="${user()?esc(user().name):''}"></label>
+<label>Email<input required maxlength="120" type="email" value="${user()?esc(user().email):''}"></label>
+<label>Phone with country code<input required maxlength="24" type="tel" value="${user()?esc(user().phone):''}"></label>
+<label>Date<input required type="date"></label>
+<label>Time<select required><option value="">Select time</option><option>12:30 PM</option><option>6:00 PM</option><option>7:30 PM</option><option>9:00 PM</option></select></label>
+<label>Party size<select><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>6 guests</option><option>Private dining</option></select></label>
+<label class="full">Special requests<textarea rows="4" maxlength="500" placeholder="Occasion, allergies, seating preference"></textarea></label>
+<button class="btn dark full">Request Reservation</button></form><p style="margin-top:24px">${backBtn}</p></section>`,
+order:()=>{let u=user();
+if(!u)return `<section style="padding-top:150px">${backBtn}
+<div class="authBg"><div class="authWrap" style="text-align:center"><p class="eyebrow">Members Ordering</p>
+<h2>Sign in to <em>order online</em></h2><p class="help">Create a free account to order, track delivery and earn rewards.</p>
+<button class="btn dark full" onclick="afterAuth='order';authMode='signup';go('auth')">Create Free Account</button>
+<button class="btn full" onclick="afterAuth='order';authMode='signin';go('auth')">I Already Have an Account</button></div></div></section>`;
+return `<section style="padding-top:150px">${backBtn}<p class="eyebrow">Order Online</p>
+<h1>Selora, <em>at home.</em></h1><p>Signed in as <b>${esc(u.name)}</b> | ${u.points} points</p>
+<div id="cartBox"></div>
+<div class="tabs">
+<button class="tab ${deliveryType=='Delivery'?'active':''}" onclick="deliveryType='Delivery';go('order',true)">Delivery</button>
+<button class="tab ${deliveryType=='Pickup'?'active':''}" onclick="deliveryType='Pickup';go('order',true)">Pickup</button></div>
+<form onsubmit="placeOrder(event)">
+<label>Full name<input id="oName" required maxlength="80" value="${esc(u.name)}"></label>
+<label>Phone<input id="oPhone" required maxlength="24" type="tel" value="${esc(u.phone)}"></label>
+<label class="full">${deliveryType=='Delivery'?'Delivery address':'Pickup note'}
+<input id="oAddress" required maxlength="200" value="${esc(u.address||'')}" placeholder="${deliveryType=='Delivery'?'Street, city, postcode':'e.g. Arriving at 7:30 PM'}"></label>
+<label>Payment method<select id="oPay"><option>Card</option><option>Apple Pay</option><option>Google Pay</option><option>Cash on delivery</option></select></label>
+<label>Preferred time<select id="oTime"><option>As soon as possible</option><option>In 1 hour</option><option>7:30 PM</option></select></label>
+<label>Promo code<input id="oPromo" maxlength="20" placeholder="Try SELORA10"></label>
+<label>Kitchen notes<input id="oNote" maxlength="200" placeholder="Allergies or preferences"></label>
+<div class="full" id="orderSummary"></div>
+<button class="btn dark full">Place Order</button></form>${backBtn}</section>`},
+contact:()=>`<section style="padding-top:150px">${backBtn}<h1>Find <em>the smoke.</em></h1><div class="split">
+<div><p>${ADDRESS}<br><a href="tel:${TEL}">${PHONE}</a><br>
+<a href="${WA}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a><br>
+reservations@selora-london.com<br>Tuesday to Sunday, 12:00 PM - 11:00 PM<br>Nearest Tube: Green Park, Bond Street</p></div>
+<form onsubmit="done(event,'Message sent. Our team will reply shortly.')">
+<label>Full name<input required maxlength="80" value="${user()?esc(user().name):''}"></label>
+<label>Email<input required maxlength="120" type="email" value="${user()?esc(user().email):''}"></label>
+<label class="full">Subject<select><option>General enquiry</option><option>Private dining</option><option>Events</option><option>Careers</option><option>Press</option></select></label>
+<label class="full">Message<textarea required maxlength="1000"></textarea></label>
+<button class="btn dark full">Send Message</button></form></div>
+<iframe title="Map of Mayfair London" loading="lazy" style="width:100%;height:420px;border:0;margin-top:50px;border-radius:24px" src="https://www.google.com/maps?q=Berkeley+Square+Mayfair+London&output=embed"></iframe>
+<p style="margin-top:24px">${backBtn}</p></section>`};
+function saveAddress(e){e.preventDefault();let u=user();u.address=accAddress.value.slice(0,200);saveUser(u);toast('Address saved')}
+function reorder(id){let o=user().orders.find(x=>x.id==id);if(!o)return;cart=JSON.parse(JSON.stringify(o.items));save();go('order')}
+function totals(){cart=cart.filter(i=>menuItems.find(d=>d.n==i.n));
+let sub=cart.reduce((s,i)=>s+menuItems.find(d=>d.n==i.n).p*i.q,0);
+let promoEl=document.getElementById('oPromo'),code=promoEl?promoEl.value.trim().toUpperCase():'';
+let promo=getPromos().find(p=>p[0]==code);
+let discount=promo?Math.round(sub*promo[1]/100):0;
+let fee=deliveryType=='Pickup'||sub>=120||sub==0?0:6;
+return{sub,discount,fee,total:sub-discount+fee,points:Math.floor(sub-discount)}}
+function renderSummary(){let box=document.getElementById('orderSummary');if(!box)return;let t=totals();
+box.innerHTML=`<div class="summary"><div><span>Subtotal</span><b>${money(t.sub)}</b></div>
+<div><span>Promo discount</span><b>-${money(t.discount)}</b></div>
+<div><span>${deliveryType} fee ${t.fee==0&&t.sub?' (free)':''}</span><b>${money(t.fee)}</b></div>
+<div style="border-top:1px solid var(--line);font-size:19px"><span>Total</span><b>${money(t.total)}</b></div>
+<div><span>Points earned</span><b>${t.points} pts</b></div></div>`}
+let placing=false;
+function placeOrder(e){e.preventDefault();if(placing)return;
+if(!user())return requireAuth('order');
+if(!cart.length)return toast('Your cart is empty.');
+placing=true;setTimeout(()=>placing=false,3000);
+let u=user(),t=totals();
+let order={id:'SEL-'+Math.floor(10000+Math.random()*90000),at:new Date().toLocaleString('en-GB'),
+type:deliveryType,items:JSON.parse(JSON.stringify(cart)),total:t.total,points:t.points,
+status:'Placed',step:0,address:oAddress.value.slice(0,200),payment:oPay.value,note:oNote.value.slice(0,200)};
+u.orders.unshift(order);u.points+=t.points;u.address=order.address;saveUser(u);
+let info={};info.customer=u.name;info.contact=u.phone;info.amount=money(order.total);
+info.items=order.items.map(i=>i.n+' x'+i.q).join(', ');info.address=order.address;
+let all=aStore('seloraAdminIntl'),record={type:'#order',at:order.at,status:'New'};record.data=info;
+all.unshift(record);aStore('seloraAdminIntl',all.slice(0,200));cart=[];save();
+app.innerHTML=`<section style="padding-top:150px"><div class="authBg"><div class="authWrap" style="text-align:center">
+<p class="eyebrow">Order Confirmed</p><h2>Thank you, ${esc(u.name.split(' ')[0])}.</h2>
+<p>Order <b>${order.id}</b> | ${money(order.total)} | Earned ${order.points} points</p>${trackHtml(0)}
+<button class="btn dark full" onclick="go('account')">Track in My Account</button>
+<button class="btn full" onclick="window.open(WA+'?text='+encodeURIComponent('Hello Selora London, I placed order ${order.id}'))">Confirm on WhatsApp</button>
+</div></div></section>`;initMotion()}
+function renderMenu(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent==cat));
+let list=menuItems.filter(x=>(cat=='All'||x.c==cat||x.t==cat)&&(x.n+x.d).toLowerCase().includes(query));
+document.getElementById('list').innerHTML=list.length?list.map(dishCard).join(''):'<p>No dishes found.</p>'}
+function renderOrder(){let box=document.getElementById('cartBox');if(!box)return;
+cart=cart.filter(i=>menuItems.find(d=>d.n==i.n));
+box.innerHTML=cart.length?cart.map(i=>{let d=menuItems.find(x=>x.n==i.n);return `<div class="item">
+<img loading="lazy" src="${U(d.img)}" style="width:74px;height:74px;object-fit:cover;border-radius:16px" alt="">
+<h3>${esc(i.n)}</h3><span><button class="tab" onclick="qty('${esc(i.n)}',-1)">-</button> ${i.q}
+<button class="tab" onclick="qty('${esc(i.n)}',1)">+</button></span><span class="price">${money(d.p*i.q)}</span></div>`}).join('')
+:'<p>Your cart is empty.</p><button class="btn dark" onclick="go(\'menu\')">Browse Menu</button>';
+let p=document.getElementById('oPromo');if(p)p.oninput=renderSummary;renderSummary()}
+const quotes=['"The most exciting table in London right now." - City Dining Journal','"Smoke, garden and memory on one plate." - The Mayfair Review'];let qi=0;
+function nextQuote(){qi=(qi+1)%quotes.length;document.getElementById('quote').textContent=quotes[qi]}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{let end=+el.dataset.count,start=performance.now();
+let tick=t=>{let p=Math.min((t-start)/1200,1);el.textContent=Math.round(end*p).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}}),{threshold:.12});
+function initMotion(){document.querySelectorAll('section,.card').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+document.querySelectorAll('form').forEach(f=>{if(!f.querySelector('[name=website]'))
+f.insertAdjacentHTML('beforeend','<input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">')})}
+function go(id,isBack){if(id=='account'&&!user())id='auth';
+if(!isBack&&current!==id)historyStack.push(current);current=id;
+app.style.animation='none';void app.offsetWidth;app.style.animation='';
+app.innerHTML=views[id]();
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.p==id));
+nav.classList.remove('open');if(location.hash!='#admin')history.replaceState(null,'','#'+id);scrollTo(0,0);
+if(id=='menu')renderMenu();if(id=='order')renderOrder();if(id=='auth')newCaptcha();
+if(id=='home'){document.getElementById('quote').textContent=quotes[0];
+let h=new Date().getHours(),day=new Date().getDay();
+document.getElementById('openNow').textContent=(day!=1&&h>=12&&h<23)?'Open now until 11:00 PM':'Opens Tuesday to Sunday at 12:00 PM'}
+initMotion();resetIdle()}
+let lastClick=0,clickCount=0,clickWindow=Date.now();
+document.addEventListener('click',e=>{let now=Date.now();
+if(now-clickWindow>60000){clickWindow=now;clickCount=0}clickCount++;
+if(clickCount>180){e.preventDefault();e.stopPropagation();toast('Too many actions. Please slow down.');return}
+let b=e.target.closest('button,.btn,.addBtn');
+if(b&&now-lastClick<300){e.preventDefault();e.stopPropagation();return}
+if(b)lastClick=now},true);
+let formStart=Date.now(),submits=JSON.parse(sessionStorage.submitsIntl||'[]');
+document.addEventListener('submit',e=>{let f=e.target;
+if(f.querySelector('[name=website]')?.value){e.preventDefault();return}
+let btn=f.querySelector('button.btn');if(btn){if(btn.disabled){e.preventDefault();return}btn.disabled=true;setTimeout(()=>btn.disabled=false,3000)}
+if(['loginForm','dishForm','authForm'].includes(f.id))return;
+if(Date.now()-formStart<1200){e.preventDefault();toast('Please take a moment and try again');return}
+submits=submits.filter(t=>Date.now()-t<60000);
+if(submits.length>=6){e.preventDefault();toast('Too many submissions. Please wait one minute.');return}
+submits.push(Date.now());sessionStorage.submitsIntl=JSON.stringify(submits);
+if(location.hash=='#order')return;
+let data={};f.querySelectorAll('input,select,textarea').forEach((el,i)=>{if(el.name!=='website'&&el.type!=='password')data['field'+(i+1)]=esc(el.value).slice(0,300)});
+let all=aStore('seloraAdminIntl');all.unshift({type:location.hash||'#home',at:new Date().toLocaleString('en-GB'),data,status:'New'});
+aStore('seloraAdminIntl',all.slice(0,200));formStart=Date.now()},true);
+let tries=+sessionStorage.triesIntl||0,adminTimer,adminTab='overview',adminSearch='';
+const dashBg={overview:'photo-1517248135467-4c7edcad34c4',customers:'photo-1529156069898-49953e39b3ac',reservations:'photo-1414235077428-338989a2e8c0',orders:'photo-1504674900247-0877df9cc836',enquiries:'photo-1516321318423-f06f85e504b3',menu:'photo-1546069901-ba9599a7e63c',reviews:'photo-1521017432531-fbd92d768814',gifts:'photo-1549465220-1a8b9238cd48',staff:'photo-1577219491135-ce391730fb2c',kitchen:'photo-1556910103-1c02745aae4d',tables:'photo-1414235077428-338989a2e8c0',inventory:'photo-1542838132-92c53300491e',promos:'photo-1556742049-0cfed4f6a45d',reports:'photo-1551288049-bebda4e38f71',settings:'photo-1556910103-1c02745aae4d'};
+const dashTitle={overview:'Restaurant overview',customers:'Customers',reservations:'Reservations',orders:'Online orders',enquiries:'Enquiries',menu:'Menu manager',reviews:'Guest reviews',gifts:'Gift cards',staff:'Team',kitchen:'Kitchen queue',tables:'Table map',inventory:'Inventory',promos:'Promo codes',reports:'Reports',settings:'Settings'};
+function seedAdmin(){if(localStorage.seloraSeedIntl)return;localStorage.seloraSeedIntl=1;
+aStore('seloraReviewsIntl',greviews.map(r=>({name:r[0],when:r[1],stars:r[2],text:r[3],reply:''})));
+aStore('seloraGiftsIntl',[['SEL-1001',150,'Sold'],['SEL-1002',75,'Redeemed'],['SEL-1003',300,'Sold']]);
+aStore('seloraStaffIntl',[['Eleanor Hart','Executive Chef','On duty'],['Oliver Bennett','Sommelier','On duty'],['Sophie Clarke','Server','Off today']])}
+function statCard(n,label,sub){return `<div class="card"><p class="eyebrow">${label}</p><h3 style="font-size:42px">${n}</h3><p>${sub}</p></div>`}
+function barChart(data){let max=Math.max(...data.map(d=>d[1]),1);
+return data.map(d=>`<div style="display:flex;align-items:center;gap:12px;margin:10px 0"><span style="width:110px;font-size:13px">${d[0]}</span><div class="gbar" style="flex:1"><i style="width:${d[1]/max*100}%"></i></div><b>${d[1]}</b></div>`).join('')}
+function getStock(){return JSON.parse(localStorage.seloraStockIntl||'null')||[['Arborio rice',40,'kg'],['Chicken',18,'kg'],['Beef short rib',9,'kg'],['Seasonal vegetables',25,'kg'],['Truffle',4,'kg'],['Cooking gas',2,'cylinders']]}
+function openAdmin(){seedAdmin();let box=document.getElementById('admin');box.style.display='block';
+box.style.backgroundImage=`url('https://images.unsplash.com/${dashBg[adminTab]}?auto=format&fit=crop&w=1200&q=60')`;
+if(sessionStorage.adminIntl!=='1'){box.innerHTML=`<button class="backBtn" onclick="closeAdmin()">&#8592; Back to Website</button>
+<div class="authWrap" style="margin-top:6vh"><p class="eyebrow">Selora Admin</p><h2>Staff login</h2>
+<form id="loginForm" onsubmit="login(event)"><label class="full">Password<input id="pw" type="password" maxlength="72" required></label>
+<button class="btn dark full">Login to Dashboard</button></form>
+<p><small>Demo password: selora2026. Change before client launch.</small></p></div>`;initMotion();return}
+clearTimeout(adminTimer);adminTimer=setTimeout(()=>{sessionStorage.removeItem('adminIntl');closeAdmin()},20*60*1000);
+let rows=aStore('seloraAdminIntl'),res=rows.filter(r=>r.type=='#reservations'),ord=rows.filter(r=>r.type=='#order'),
+enq=rows.filter(r=>!['#reservations','#order'].includes(r.type)),cust=users(),
+gifts=aStore('seloraGiftsIntl'),reviews=aStore('seloraReviewsIntl'),staff=aStore('seloraStaffIntl'),
+revenue=cust.reduce((s,u)=>s+u.orders.reduce((a,o)=>a+o.total,0),0)+gifts.filter(g=>g[2]=='Sold').reduce((s,g)=>s+g[1],0),
+newCount=rows.filter(r=>r.status=='New').length;
+const tabs=[['overview','Overview'],['customers','Customers'],['reservations','Reservations'],['orders','Orders'],['enquiries','Enquiries'],['menu','Menu Manager'],['reviews','Reviews'],['gifts','Gift Cards'],['staff','Staff'],['kitchen','Kitchen Queue'],['tables','Table Map'],['inventory','Inventory'],['promos','Promo Codes'],['reports','Reports'],['settings','Settings']];
+let head=`<button class="backBtn" onclick="closeAdmin()">&#8592; Back to Website</button>
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center">
+<div><p class="eyebrow">Selora London Admin ${newCount?'('+newCount+' new)':''}</p><h2>Good evening, Chef.</h2>
+<p>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} | ${PHONE}</p></div>
+<div><button class="btn dark" onclick="exportData()">Export CSV</button>
+<button class="btn dark" onclick="generateReport()">Generate PDF Report</button>
+<button class="btn dark" onclick="backupData()">Backup Data</button>
+<button class="btn dark" onclick="sessionStorage.removeItem('adminIntl');closeAdmin()">Logout</button></div></div>
+<input placeholder="Search dashboard..." maxlength="80" value="${esc(adminSearch)}" oninput="adminSearch=this.value.toLowerCase()" onchange="openAdmin()" style="margin:20px 0">
+<div class="tabs">${tabs.map(t=>`<button class="tab ${adminTab==t[0]?'active':''}" onclick="adminTab='${t[0]}';openAdmin()">${t[1]}</button>`).join('')}</div>
+<div class="dashHero" style="background-image:url('https://images.unsplash.com/${dashBg[adminTab]}?auto=format&fit=crop&w=1200&q=60')">
+<p class="eyebrow">Selora Dashboard</p><h2>${dashTitle[adminTab]}</h2><p>Live operations for Selora Mayfair, London.</p></div>`;
+let body='';
+if(adminTab=='overview'){body=`<div class="cards">
+${statCard(cust.length,'Customers','Registered accounts')}${statCard(res.length,'Reservations','Booking requests')}
+${statCard(ord.length,'Orders','Online orders')}${statCard(money(revenue),'Revenue','Orders + gift cards')}
+${statCard(cust.filter(u=>u.referredBy).length,'Referrals','Referred customers')}
+${statCard(newCount,'Needs Attention','New items')}</div>
+<div class="split" style="margin-top:26px;align-items:start">
+<div class="card"><h3>Activity this week</h3>${barChart([['Mon',4],['Tue',9],['Wed',7],['Thu',12],['Fri',21],['Sat',26],['Sun',18]])}</div>
+<div class="card"><h3>Popular dishes</h3>${barChart([['Short rib',42],['Salmon',35],['Sea bass',28],['Garden bowl',19],['Spritz',31]])}</div></div>
+<div class="card" style="margin-top:20px"><h3>Today at Selora</h3>
+<p>Staff on duty: ${staff.filter(s=>s[2]=='On duty').length} | Low stock: ${getStock().filter(s=>s[1]<=5).length}</p>
+<button class="btn dark" onclick="adminTab='kitchen';openAdmin()">Kitchen Queue</button>
+<button class="btn dark" onclick="adminTab='tables';openAdmin()">Table Map</button>
+<button class="btn dark" onclick="generateReport()">Generate PDF Report</button></div>`}
+else if(adminTab=='customers'){let list=cust.filter(u=>JSON.stringify(u).toLowerCase().includes(adminSearch));
+body=list.length?`<div style="overflow:auto"><table><tr><th>Customer</th><th>Contact</th><th>Referral</th><th>Points</th><th>Orders</th><th>Spent</th><th>Joined</th></tr>
+${list.map(u=>`<tr><td><b>${esc(u.name)}</b></td><td>${esc(u.email)}<br>${esc(u.phone)}</td><td>${esc(u.ref||'-')}</td><td>${u.points}</td><td>${u.orders.length}</td><td>${money(u.orders.reduce((s,o)=>s+o.total,0))}</td><td>${esc(u.joined)}</td></tr>`).join('')}</table></div>`
+:'<div class="card"><h3>No customers yet</h3></div>'}
+else if(['reservations','orders','enquiries'].includes(adminTab)){
+let list=(adminTab=='reservations'?res:adminTab=='orders'?ord:enq).filter(r=>JSON.stringify(r).toLowerCase().includes(adminSearch));
+body=list.length?`<div style="overflow:auto"><table><tr><th>Date</th><th>Details</th><th>Status</th><th>Actions</th></tr>
+${list.map(r=>{let i=rows.indexOf(r);return `<tr><td>${esc(r.at)}</td><td>${Object.values(r.data).map(esc).join(' | ')}</td>
+<td><span class="badge">${esc(r.status||'New')}</span></td>
+<td><button class="tab" onclick="setStatus(${i},'Confirmed')">Confirm</button>
+<button class="tab" onclick="setStatus(${i},'Completed')">Done</button>
+<button class="tab" onclick="setStatus(${i},'Cancelled')">Cancel</button>
+<button class="tab" onclick="delRow(${i})">Delete</button></td></tr>`}).join('')}</table></div>`
+:'<div class="card"><h3>Nothing here yet</h3></div>'}
+else if(adminTab=='menu'){body=`<div class="card"><h3>Add a dish</h3>
+<form id="dishForm" onsubmit="addDish(event)"><label>Dish name<input id="dName" maxlength="80" required></label>
+<label>Price in USD<input id="dPrice" type="number" min="1" max="1000" required></label>
+<label>Description<input id="dDesc" maxlength="120" required></label>
+<label>Category<select id="dCat"><option>Starters</option><option>Mains</option><option>Desserts</option><option>Drinks</option></select></label>
+<button class="btn dark full">Add Dish</button></form></div>
+<div class="menuGrid" style="margin-top:20px">${menuItems.map((d,i)=>`<article class="dish">
+<div class="imgWrap"><img loading="lazy" src="${U(d.img)}" alt=""></div><div class="dishBody">
+<span class="tag">${esc(d.c)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p>
+<div class="dishFoot"><span class="price">${money(d.p)}</span>
+<span><button class="tab" onclick="editPrice(${i})">Edit Price</button>
+<button class="tab" onclick="delDish(${i})">Delete</button></span></div></div></article>`).join('')}</div>`}
+else if(adminTab=='reviews'){body=`<div class="cards">${reviews.map((r,i)=>`<div class="card">
+<b>${esc(r.name)}</b> <small>${esc(r.when)}</small><p class="stars">${'★'.repeat(r.stars)}</p><p>${esc(r.text)}</p>
+${r.reply?`<p><b>Reply:</b> ${esc(r.reply)}</p>`:''}
+<form onsubmit="replyReview(event,${i})"><input maxlength="300" placeholder="Write a reply..." required>
+<button class="btn dark full">Send Reply</button></form></div>`).join('')}</div>`}
+else if(adminTab=='gifts'){body=`<button class="btn dark" onclick="newGift()">Create Gift Card</button>
+<div style="overflow:auto;margin-top:16px"><table><tr><th>Code</th><th>Value</th><th>Status</th><th>Action</th></tr>
+${gifts.map((g,i)=>`<tr><td>${esc(g[0])}</td><td>${money(g[1])}</td><td><span class="badge">${esc(g[2])}</span></td>
+<td><button class="tab" onclick="redeemGift(${i})">Mark Redeemed</button></td></tr>`).join('')}</table></div>`}
+else if(adminTab=='staff'){body=`<div class="cards">${staff.map((s,i)=>`<div class="card"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>
+<span class="badge">${esc(s[2])}</span><p><button class="tab" onclick="toggleStaff(${i})">Change Duty</button></p></div>`).join('')}</div>`}
+else if(adminTab=='kitchen'){let orders=[];cust.forEach(u=>u.orders.forEach(o=>orders.push({...o,customer:u.name,email:u.email})));
+body=orders.length?orders.map(o=>`<div class="card" style="margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap"><b>${esc(o.id)} - ${esc(o.customer)}</b><span class="badge">${esc(o.status)}</span></div>
+<p>${o.items.map(i=>esc(i.n)+' x'+i.q).join(', ')}<br>${esc(o.type)} | ${money(o.total)} | ${esc(o.address)}</p>${trackHtml(o.step)}
+<button class="btn dark" onclick="advanceOrder('${esc(o.email)}','${esc(o.id)}')">Move to Next Stage</button></div>`).join('')
+:'<div class="card"><h3>No orders in kitchen</h3></div>'}
+else if(adminTab=='tables'){let tables=JSON.parse(localStorage.seloraTablesIntl||'null')||Array(12).fill('Free');
+body=`<p class="help">Select a table to change status.</p><div class="cards">
+${tables.map((s,i)=>`<button class="card tableBtn" style="border:2px solid ${s=='Free'?'#A8C686':s=='Booked'?'#d9a441':'#d6455a'}" onclick="cycleTable(${i})">
+<h3>Table ${i+1}</h3><span class="badge">${s}</span><p>${i<4?'Window':i<8?'Garden room':'Chef counter'}</p></button>`).join('')}</div>`}
+else if(adminTab=='inventory'){let stock=getStock();
+body=`<div class="card"><h3>Add stock item</h3><form onsubmit="addStock(event)">
+<label>Item<input id="stName" maxlength="60" required></label><label>Quantity<input id="stQty" type="number" min="0" required></label>
+<label>Unit<input id="stUnit" maxlength="20" placeholder="kg, cases, bottles" required></label><span></span>
+<button class="btn dark full">Add Item</button></form></div>
+<div style="overflow:auto;margin-top:18px"><table><tr><th>Item</th><th>Quantity</th><th>Status</th><th>Actions</th></tr>
+${stock.map((s,i)=>`<tr><td><b>${esc(s[0])}</b></td><td>${s[1]} ${esc(s[2])}</td>
+<td><span class="badge" style="${s[1]<=5?'background:#f8d7da':''}">${s[1]<=5?'LOW STOCK':'OK'}</span></td>
+<td><button class="tab" onclick="changeStock(${i},1)">+ Add</button>
+<button class="tab" onclick="changeStock(${i},-1)">- Use</button>
+<button class="tab" onclick="delStock(${i})">Delete</button></td></tr>`).join('')}</table></div>`}
+else if(adminTab=='promos'){let promos=getPromos();
+body=`<div class="card"><h3>Create promo code</h3><form onsubmit="addPromo(event)">
+<label>Code<input id="prCode" maxlength="20" placeholder="e.g. MAYFAIR20" required></label>
+<label>Discount percent<input id="prPct" type="number" min="1" max="90" required></label>
+<button class="btn dark full">Create Code</button></form></div>
+<div class="cards" style="margin-top:18px">${promos.map((p,i)=>`<div class="card"><h3>${esc(p[0])}</h3><p>${p[1]}% off</p>
+<button class="tab" onclick="delPromo(${i})">Delete</button></div>`).join('')}</div>
+<div class="card" style="margin-top:18px"><h3>Announcement banner</h3>
+<form onsubmit="saveAnnouncement(event)"><label class="full">Home page message
+<input id="annText" maxlength="120" value="${esc(localStorage.seloraAnnouncementIntl||'')}" placeholder="e.g. Valentine's tasting menu now booking"></label>
+<button class="btn dark full">Publish Announcement</button></form></div>`}
+else if(adminTab=='reports'){body=`<div class="split" style="align-items:start">
+<div class="card"><h3>Revenue by source</h3>${barChart([['Dine-in',65],['Online orders',22],['Gift cards',8],['Events',15]])}</div>
+<div class="card"><h3>Bookings by day</h3>${barChart([['Tue',6],['Wed',8],['Thu',11],['Fri',19],['Sat',24],['Sun',14]])}</div></div>
+<div class="card" style="margin-top:20px"><h3>Summary</h3>
+<p>Customers: ${cust.length} | Reservations: ${res.length} | Orders: ${ord.length} | Revenue: ${money(revenue)}</p>
+<button class="btn dark" onclick="generateReport()">Generate PDF Report</button>
+<button class="btn dark" onclick="exportData()">Download CSV</button>
+<button class="btn dark" onclick="backupData()">Download Backup</button></div>`}
+else if(adminTab=='settings'){body=`<div class="card"><h3>Restaurant settings</h3>
+<form onsubmit="done(event,'Settings saved.')">
+<label>Phone<input maxlength="24" value="${PHONE}"></label><label>Opening hours<input maxlength="60" value="Tue-Sun 12:00 PM - 11:00 PM"></label>
+<label>Address<input maxlength="120" value="${ADDRESS}"></label><label>Email<input maxlength="120" value="reservations@selora-london.com"></label>
+<button class="btn dark full">Save Settings</button></form></div>
+<div class="card" style="margin-top:20px"><h3>Backup and restore</h3>
+<button class="btn dark" onclick="backupData()">Download Backup</button>
+<label class="btn dark" style="display:inline-block">Restore Backup<input type="file" accept=".json" style="display:none" onchange="restoreData(this)"></label></div>
+<div class="card" style="margin-top:20px"><h3>Danger zone</h3>
+<button class="btn dark" onclick="if(confirm('Clear all demo data?')){localStorage.clear();location.reload()}">Clear All Data</button></div>`}
+box.innerHTML=head+body;initMotion()}
+async function login(e){e.preventDefault();if(tries>=3)return toast('Locked. Close the tab and try later.');
+if(await hashPw(document.getElementById('pw').value)===await hashPw('selora2026')){sessionStorage.adminIntl='1';sessionStorage.triesIntl=0;openAdmin()}
+else{tries++;sessionStorage.triesIntl=tries;toast('Incorrect password. '+(3-tries)+' attempts remaining')}}
+function closeAdmin(){admin.style.display='none';history.replaceState(null,'','#home');go('home',true)}
+function setStatus(i,s){let r=aStore('seloraAdminIntl');r[i].status=s;aStore('seloraAdminIntl',r);openAdmin()}
+function delRow(i){let r=aStore('seloraAdminIntl');r.splice(i,1);aStore('seloraAdminIntl',r);openAdmin()}
+function addDish(e){e.preventDefault();menuItems.unshift({n:dName.value.slice(0,80),d:dDesc.value.slice(0,120),p:Math.min(+dPrice.value,1000),c:dCat.value,t:'New',img:'photo-1546069901-ba9599a7e63c'});
+localStorage.seloraMenuIntl=JSON.stringify(menuItems);openAdmin();toast('Dish added')}
+function editPrice(i){let p=prompt('New price in USD for '+menuItems[i].n,menuItems[i].p);
+if(p){menuItems[i].p=Math.min(+p,1000);localStorage.seloraMenuIntl=JSON.stringify(menuItems);openAdmin()}}
+function delDish(i){if(confirm('Delete '+menuItems[i].n+'?')){menuItems.splice(i,1);localStorage.seloraMenuIntl=JSON.stringify(menuItems);openAdmin()}}
+function replyReview(e,i){e.preventDefault();let r=aStore('seloraReviewsIntl');r[i].reply=e.target.querySelector('input').value.slice(0,300);aStore('seloraReviewsIntl',r);openAdmin()}
+function newGift(){let g=aStore('seloraGiftsIntl');g.unshift(['SEL-'+Math.floor(1000+Math.random()*9000),150,'Sold']);aStore('seloraGiftsIntl',g);openAdmin()}
+function redeemGift(i){let g=aStore('seloraGiftsIntl');g[i][2]='Redeemed';aStore('seloraGiftsIntl',g);openAdmin()}
+function toggleStaff(i){let s=aStore('seloraStaffIntl');s[i][2]=s[i][2]=='On duty'?'Off today':'On duty';aStore('seloraStaffIntl',s);openAdmin()}
+function advanceOrder(email,id){let all=users(),u=all.find(x=>x.email==email);if(!u)return;let o=u.orders.find(x=>x.id==id);if(!o)return;
+let stages=['Placed','Confirmed','Preparing','On the way','Delivered'];o.step=Math.min(o.step+1,4);o.status=stages[o.step];
+aStore('seloraUsersIntl',all);openAdmin();toast(o.id+' is now '+o.status)}
+function cycleTable(i){let t=JSON.parse(localStorage.seloraTablesIntl||'null')||Array(12).fill('Free');
+t[i]=t[i]=='Free'?'Booked':t[i]=='Booked'?'Occupied':'Free';localStorage.seloraTablesIntl=JSON.stringify(t);openAdmin()}
+function addStock(e){e.preventDefault();let s=getStock();s.unshift([stName.value.slice(0,60),+stQty.value,stUnit.value.slice(0,20)]);
+localStorage.seloraStockIntl=JSON.stringify(s);openAdmin()}
+function changeStock(i,d){let s=getStock();s[i][1]=Math.max(0,s[i][1]+d);localStorage.seloraStockIntl=JSON.stringify(s);openAdmin()}
+function delStock(i){let s=getStock();s.splice(i,1);localStorage.seloraStockIntl=JSON.stringify(s);openAdmin()}
+function addPromo(e){e.preventDefault();let p=getPromos();p.unshift([prCode.value.trim().toUpperCase().slice(0,20),Math.min(+prPct.value,90)]);
+localStorage.seloraPromosIntl=JSON.stringify(p);openAdmin();toast('Promo code created')}
+function delPromo(i){let p=getPromos();p.splice(i,1);localStorage.seloraPromosIntl=JSON.stringify(p);openAdmin()}
+function saveAnnouncement(e){e.preventDefault();localStorage.seloraAnnouncementIntl=annText.value.slice(0,120);toast('Announcement published')}
+function logoSvg(size){return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none">
+<circle cx="32" cy="32" r="29" stroke="#7FA95C" stroke-width="2"/>
+<path d="M32 9C22 22 18 30 18 39a14 14 0 0 0 28 0c0-9-4-17-14-30Z" stroke="#1C2E22" stroke-width="2"/>
+<path d="M32 22v29M32 35c5-2 8-6 9-11M32 43c-5-2-8-6-9-11" stroke="#7FA95C" stroke-width="2"/></svg>`}
+function generateReport(){
+let rows=aStore('seloraAdminIntl'),cust=users(),res=rows.filter(r=>r.type=='#reservations'),
+ord=rows.filter(r=>r.type=='#order'),gifts=aStore('seloraGiftsIntl'),
+revenue=cust.reduce((s,u)=>s+u.orders.reduce((a,o)=>a+o.total,0),0)+gifts.filter(g=>g[2]=='Sold').reduce((s,g)=>s+g[1],0),
+today=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let tbl=(heads,list,empty)=>list.length?`<table><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr>${list.join('')}</table>`:`<p>${empty}</p>`;
+document.getElementById('printReport').innerHTML=`
+<div class="prHead"><div class="prLogo">${logoSvg(64)}<div><b>SELORA</b><small>MAYFAIR - LONDON - FINE DINING</small></div></div>
+<div style="text-align:right"><b>Management Report</b><br>${today}<br>${ADDRESS}<br>${PHONE}</div></div>
+<div class="prCards"><div class="prCard">Total Revenue<b>${money(revenue)}</b></div>
+<div class="prCard">Customers<b>${cust.length}</b></div><div class="prCard">Orders<b>${ord.length}</b></div>
+<div class="prCard">Reservations<b>${res.length}</b></div></div>
+<h2>Online Orders</h2>${tbl(['Date','Customer','Items','Amount','Status'],
+ord.map(r=>`<tr><td>${esc(r.at)}</td><td>${esc(r.data.customer||'')}</td><td>${esc(r.data.items||'')}</td><td>${esc(r.data.amount||'')}</td><td>${esc(r.status||'New')}</td></tr>`),'No orders recorded yet.')}
+<h2>Reservations</h2>${tbl(['Date','Details','Status'],
+res.map(r=>`<tr><td>${esc(r.at)}</td><td>${Object.values(r.data).map(esc).join(' | ')}</td><td>${esc(r.status||'New')}</td></tr>`),'No reservations recorded yet.')}
+<h2>Customers</h2>${tbl(['Name','Email','Phone','Points','Orders','Total Spent'],
+cust.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${u.points}</td><td>${u.orders.length}</td><td>${money(u.orders.reduce((s,o)=>s+o.total,0))}</td></tr>`),'No customers yet.')}
+<h2>Gift Cards</h2>${tbl(['Code','Value','Status'],
+gifts.map(g=>`<tr><td>${esc(g[0])}</td><td>${money(g[1])}</td><td>${esc(g[2])}</td></tr>`),'No gift cards.')}
+<h2>Inventory</h2>${tbl(['Item','Quantity','Status'],
+getStock().map(s=>`<tr><td>${esc(s[0])}</td><td>${s[1]} ${esc(s[2])}</td><td>${s[1]<=5?'LOW STOCK':'OK'}</td></tr>`),'No stock items.')}
+<div class="prFoot"><span>SELORA, ${ADDRESS} | ${PHONE}</span><span>Generated from Selora Admin Dashboard</span></div>`;
+setTimeout(()=>window.print(),150)}
+function backupData(){let data={};
+['seloraUsersIntl','seloraAdminIntl','seloraMenuIntl','seloraReviewsIntl','seloraGiftsIntl','seloraStaffIntl','seloraTablesIntl','seloraStockIntl','seloraPromosIntl','seloraAnnouncementIntl']
+.forEach(k=>data[k]=localStorage[k]||null);
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+a.download='selora-london-backup.json';a.click();toast('Backup downloaded')}
+function restoreData(input){let f=input.files[0];if(!f)return;let r=new FileReader();
+r.onload=()=>{try{let data=JSON.parse(r.result);Object.entries(data).forEach(([k,v])=>{if(v)localStorage[k]=v});
+toast('Backup restored');openAdmin()}catch(e){toast('Invalid backup file')}};r.readAsText(f)}
+function exportData(){let csv='Date,Type,Status,Details\n'+aStore('seloraAdminIntl')
+.map(r=>`"${r.at}","${r.type}","${r.status||'New'}","${Object.values(r.data).join(' | ').replace(/"/g,'""')}"`).join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+a.download='selora-london-admin.csv';a.click()}
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+let h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+hd.classList.toggle('shrink',scrollY>60);topBtn.classList.toggle('show',scrollY>500);ticking=false})},{passive:true});
+renderNav();updateAuthBtn();resetIdle();
+if(location.hash=='#admin'){go('home',true);openAdmin()}
+else go([...pages.map(p=>p[0]),'auth','account'].includes(location.hash.slice(1))?location.hash.slice(1):'home',true);
+addEventListener('hashchange',()=>{if(location.hash=='#admin')openAdmin()});
+if(!localStorage.seloraOfferIntl)setTimeout(()=>{if(!user())offer.style.display='grid';localStorage.seloraOfferIntl=1},9000);
+</script></body></html>
